@@ -2,7 +2,7 @@
 
 ## 0.7 candidate coverage
 
-Combined automated tests cover new schema defaults, slot substitutions, source-bound sun cache, HDMI resource ownership, optional memory retention, selected-TV HOME calls and IPK contents. No candidate has been installed on a TV in this review. The new packager, hidden-helper launch, armed-standby automation and stock HDMI layouts require physical acceptance. See [community options](COMMUNITY-OPTIONS.md) for the 43UH610V-ZB contributor report and limits.
+Combined automated tests cover new schema defaults, slot substitutions, source-bound sun cache, HDMI resource ownership, optional memory retention, selected-TV HOME calls and IPK contents. On 10 December 2026, the 0.7 candidate was installed on the Living Room OLED65B9PLA using the new IPK packager, preserving Panorama/Slate and the existing apps and controls. The owner confirmed Home connected, the unchanged layout, YouTube → short Home, two-second Home hold → short Home, and standby → power on. The helper also reported active. The alternative armed-standby automation and optional stock HDMI layouts were not part of this test and still require separate acceptance. See [community options](COMMUNITY-OPTIONS.md) for the 43UH610V-ZB contributor report and limits.
 
 ## 0.6 coverage
 

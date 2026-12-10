@@ -34,7 +34,7 @@ Avoid broad scripts, infrastructure power, alarms or security bypasses in a shar
 
 ## Tooling and legacy helper
 
-The official webOS packager has older transitive dependencies. It runs locally during builds, not on the TV or as an exposed server. Keep the lockfile; review dependency changes rather than running `npm audit fix --force`.
+Version 0.7 replaces the official CLI packaging dependency with a scoped local IPK builder. It runs locally during builds, not on the TV or as an exposed server. Keep the lockfile; review dependency changes rather than running `npm audit fix --force`.
 
 The optional helper pins `ws` 1.1.5 for old Node compatibility. It is legacy software, not a modern audited networking stack. It makes an outbound authenticated HA connection, does not expose a listener, disables compression, and uses a payload limit. These constraints are not a claim that all historical vulnerabilities are eliminated. Review current advisories and isolate the TV/HA network as appropriate before a wider release. Do not upgrade the TV's system Node to solve this dependency issue.
 
@@ -44,7 +44,7 @@ The native helper controls input handling. Preserve capability checks, exclusive
 
 ### Dependency audit snapshot: 10 December 2026 (0.7 candidate)
 
-The main build tree reports zero npm audit findings. The broad official CLI dependency (used here only for packaging) was replaced with a scoped local IPK builder using tar 8.0.2. It builds unsigned app/service archives only; it has no TV installation, discovery or server commands. Dependency removal addresses the affected terser, tar, glob, qs, proxy-addr, brace-expansion and js-yaml paths rather than overriding incompatible transitive majors. Archive tests verify original file bytes, metadata, service ownership and deterministic output. Physical installation acceptance is pending before release. GitHub alert closure must be verified after the change reaches main; no alerts are dismissed manually.
+The main build tree reports zero npm audit findings. The broad official CLI dependency (used here only for packaging) was replaced with a scoped local IPK builder using tar 8.0.2. It builds unsigned app/service archives only; it has no TV installation, discovery or server commands. Dependency removal addresses the affected terser, tar, glob, qs, proxy-addr, brace-expansion and js-yaml paths rather than overriding incompatible transitive majors. Archive tests verify original file bytes, metadata, service ownership and deterministic output. The new package installed successfully on OLED65B9PLA on 10 December 2026; the owner accepted the unchanged layout, HA connection, Home-button returns and standby startup. GitHub alert closure must be verified after the change reaches main; no alerts are dismissed manually.
 
 The optional helper's pinned ws 1.1.5 has a high-severity [memory-exhaustion advisory](https://github.com/advisories/GHSA-96hv-2xvq-fx4p). Payload limits and disabled compression do not establish immunity to fragmentation attacks. The suggested modern major upgrade is not a verified replacement for the B9's Node 0.12 runtime. A second high-severity [automatic-pong buffering advisory](https://github.com/advisories/GHSA-37g9-w4hg-h9qr) also applies. The helper remains experimental and is distributed as source/manual tools; assess this unresolved dependency before enabling it.
 

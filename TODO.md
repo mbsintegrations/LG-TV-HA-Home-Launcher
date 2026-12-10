@@ -8,7 +8,7 @@ The next update focuses on stability, usability and broader TV testing. These ar
 - [x] Bind stored sun plans to HA source and sun entity; keep clock-driven switching.
 - [x] Remove vulnerable desktop CLI dependency tree; scoped IPK packaging and audit verification.
 - [x] Prepare opt-in #23 compatibility changes and alternative standby blueprint.
-- [ ] Exact-head CI, rendered configurator review, new IPK installation and helper/standby physical acceptance.
+- [x] Exact-head Windows/macOS/Linux CI, rendered configurator review, and OLED65B9PLA new-IPK installation with owner-accepted helper/Home/standby checks (10 December 2026).
 - [ ] Contributor confirmation of the older-TV fixes; no stock/helper claim based on the modified 0.6 report.
 
 - [ ] Physical TV acceptance of calendar and live preview-derived layouts; multiple calendars, timezone/DST and stale/disconnected states.
