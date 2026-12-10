@@ -49,7 +49,10 @@ async def main():
         await asyncio.sleep(0.001)
         state('on')
         await script.async_run(variables, Context())
-        await pending
+        try:
+            await pending
+        except asyncio.CancelledError:
+            pass  # Restart mode correctly cancels the previous standby wait.
         assert len(selections) == 1 and hass.states.is_state(armed, 'off')
         selections.clear()
         # Unarmed on reports must never interrupt viewing.
