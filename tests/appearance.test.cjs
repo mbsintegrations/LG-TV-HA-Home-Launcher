@@ -132,3 +132,7 @@ test('Stored sun plans are bound to the HA address and selected sun entity',func
  assert.equal(P.cachedPlan(plan,saved.source,'sun.sun'),null);
  assert.equal(P.cachedPlan(saved,saved.source,''),null);
 });
+
+test('The combined page has one render function and applies appearance before rendering cards',()=>{
+ const fs=require('node:fs'),acorn=require('acorn'),src=fs.readFileSync(require.resolve('../app/app.js'),'utf8'),tree=acorn.parse(src,{ecmaVersion:5}),body=tree.body[0].expression.callee.body.body,names=new Set();for(const n of body)if(n.type==='FunctionDeclaration'){assert.ok(!names.has(n.id.name),'duplicate '+n.id.name);names.add(n.id.name);}assert.match(src,/function render\(\)\{if\(!p\)return;applyAppearance\(\);/);
+});
