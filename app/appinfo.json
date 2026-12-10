@@ -1,6 +1,6 @@
 {
   "id": "com.mbs.communityhome",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "vendor": "MBS Integrations",
   "type": "web",
   "main": "index.html",

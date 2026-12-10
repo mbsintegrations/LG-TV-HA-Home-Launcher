@@ -2,7 +2,14 @@
 
 The next update focuses on stability, usability and broader TV testing. These are planned tasks, not completed validation or a commitment to a release date. The latest published features are listed in the [changelog](CHANGELOG.md).
 
-## Next release
+## Next release — 0.7 candidate
+
+- [x] Integrate #22/#24/#25/#26 with combined local tests; address preview routes, permissions and lifecycle conflicts.
+- [x] Bind stored sun plans to HA source and sun entity; keep clock-driven switching.
+- [x] Remove vulnerable desktop CLI dependency tree; scoped IPK packaging and audit verification.
+- [x] Prepare opt-in #23 compatibility changes and alternative standby blueprint.
+- [ ] Exact-head CI, rendered configurator review, new IPK installation and helper/standby physical acceptance.
+- [ ] Contributor confirmation of the older-TV fixes; no stock/helper claim based on the modified 0.6 report.
 
 - [ ] Physical TV acceptance of calendar and live preview-derived layouts; multiple calendars, timezone/DST and stale/disconnected states.
 - [ ] Sustained playback acceptance after the startup false-off guard; investigate underlying off/on reports. Longer outages can still pass the guard.

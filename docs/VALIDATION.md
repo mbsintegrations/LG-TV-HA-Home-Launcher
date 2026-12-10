@@ -1,5 +1,9 @@
 # Validation and compatibility
 
+## 0.7 candidate coverage
+
+Combined automated tests cover new schema defaults, slot substitutions, source-bound sun cache, HDMI resource ownership, optional memory retention, selected-TV HOME calls and IPK contents. No candidate has been installed on a TV in this review. The new packager, hidden-helper launch, armed-standby automation and stock HDMI layouts require physical acceptance. See [community options](COMMUNITY-OPTIONS.md) for the 43UH610V-ZB contributor report and limits.
+
 ## 0.6 coverage
 
 - OLED65B9PLA: owner accepted the Home-key correction on 1 November (LG Home escape → short Home, extended YouTube return). The separate 2 November startup-automation guard has template checks but sustained playback acceptance is pending.

@@ -39,3 +39,7 @@
 For setup: OS, Node version, exact step, sanitized error and profile structure with private labels/IDs removed. For TV: model, firmware, SDK, app version, selected app ID, physical result and whether helper was active/paused. For helper: sanitized `status`, `probe` and bounded `logs` outputs from the manual tools.
 
 Do not attach private IPKs, connection files, pairing keys, full config directories or screenshots containing tokens. A successful API/build/status response is not proof of visible output or physical actuation.
+
+## 0.7 optional features and migration
+
+See [community options](COMMUNITY-OPTIONS.md) for card substitutions, day/night palettes, older-TV memory retention, LG Home fallback and the alternative armed-standby blueprint. Existing profiles keep these options off.

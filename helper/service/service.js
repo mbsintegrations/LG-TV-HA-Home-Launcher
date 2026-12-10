@@ -39,7 +39,7 @@ function verifyStartup(){
   // Never retry if a controller has reported for this session (even if not ready).
   if(elapsed>=10000&&s.launchAttempts===1&&(!r||r.session!==session)){
    s.launchAttempts=2;s.launchParams.openHome=false;save();
-   service.call('luna://com.webos.applicationManager/launch',{id:'com.mbs.communityhomehelper',params:s.launchParams},function(reply){if(!reply.payload||!reply.payload.returnValue)fail('Helper retry was rejected; select Resume Home button');});
+   service.call('luna://com.webos.applicationManager/launch',{id:'com.mbs.communityhomehelper',launchHidden:true,params:s.launchParams},function(reply){if(!reply.payload||!reply.payload.returnValue)fail('Helper retry was rejected; select Resume Home button');});
   }
   if(verification===task)task.timer=setTimeout(check,500);
  }
@@ -67,7 +67,7 @@ function start(m,resume){
   var lastRecoveryAt=resume?0:recovering?Date.now():(s.lastRecoveryAt||0);
   cancelVerification();s={enabled:true,paused:false,released:false,active:false,boot:boot,started:Date.now(),lastRecoveryAt:lastRecoveryAt,session:crypto.randomBytes(16).toString('hex'),starting:true,launchAttempts:1};
   s.launchParams={resume:!!(resume||recovering||coldStart),openHome:!!resume&&m.payload.keepForeground!==true,session:s.session,trialSeconds:Math.max(0,Math.min(120,Number(m.payload.trialSeconds)||0))};save();verifyStartup();var session=s.session;
-  service.call('luna://com.webos.applicationManager/launch',{id:'com.mbs.communityhomehelper',params:s.launchParams},function(r){
+  service.call('luna://com.webos.applicationManager/launch',{id:'com.mbs.communityhomehelper',launchHidden:true,params:s.launchParams},function(r){
    if(s.session!==session||s.paused||!s.starting||s.launchAttempts!==1)return;
    if(!r.payload||!r.payload.returnValue){s.paused=true;s.released=true;s.starting=false;s.lastError='Helper launch failed';cancelVerification();save();}
   });

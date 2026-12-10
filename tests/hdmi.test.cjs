@@ -71,3 +71,7 @@ test('Preview lifecycle hooks are wired for hide, page hide/show and overlays',(
   assert.match(js,/visibilitychange[\s\S]*hdmiPreview\.stop\(\)/);assert.match(js,/pagehide[\s\S]*hdmiPreview\.stop\(\)/);assert.match(js,/pageshow[\s\S]*hdmiPreview\.start\(\)/);
   assert.match(js,/function dialog\([^)]*\)\{[^}]*hdmiPreview\.stop\(\)/);assert.match(js,/function closeDialog\(\)\{[^}]*hdmiPreview\.start\(\)/);
 });
+
+test('Errors from a released HDMI decoder cannot stop a newer preview',()=>{
+ const d=fakeDoc(),frame=d.createElement('div'),pv=new H.Preview(d,frame,'ext://hdmi:1');pv.start();const old=frame.children[0],source=old.children[0];pv.stop();pv.start();const current=frame.children[0];old.listeners.error[0]();source.listeners.error[0]();assert.equal(frame.children[0],current);assert.equal(pv.active(),true);pv.stop();
+});

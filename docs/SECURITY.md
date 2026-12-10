@@ -42,13 +42,11 @@ The native helper controls input handling. Preserve capability checks, exclusive
 
 ## Reporting
 
-### Dependency audit snapshot: 31 October 2026
+### Dependency audit snapshot: 10 December 2026 (0.7 candidate)
 
-`npm audit` reports 18 affected packages in the pinned official desktop CLI tree: one critical, four high and 13 moderate. Parent-package counts are not additional independent advisories. The critical [proxy-addr finding](https://github.com/advisories/GHSA-jqcg-44mw-7w3h) and high [body-parser finding](https://github.com/advisories/GHSA-27r3-jxmh-p828) remain unresolved in that tree. The CLI supplies its own npm shrinkwrap; a compatible lockfile-only audit fix made no dependency changes. A forced CLI downgrade or unverified override was not applied.
+The main build tree reports zero npm audit findings. The broad official CLI dependency (used here only for packaging) was replaced with a scoped local IPK builder using tar 8.0.2. It builds unsigned app/service archives only; it has no TV installation, discovery or server commands. Dependency removal addresses the affected terser, tar, glob, qs, proxy-addr, brace-expansion and js-yaml paths rather than overriding incompatible transitive majors. Archive tests verify original file bytes, metadata, service ownership and deterministic output. Physical installation acceptance is pending before release. GitHub alert closure must be verified after the change reaches main; no alerts are dismissed manually.
 
-The official CLI is a computer-side build/maintenance dependency, not code included in the base TV app. The local configurator uses Node's HTTP server rather than the CLI's Express server. This is a scope distinction, not a claim that the findings are fixed or harmless. Do not expose developer tooling as a public service or feed it untrusted packages. Review a patched upstream toolchain separately and repeat packaging/compatibility checks before changing the pin.
-
-The optional helper's pinned ws 1.1.5 has a high-severity [memory-exhaustion advisory](https://github.com/advisories/GHSA-96hv-2xvq-fx4p). Payload limits and disabled compression do not establish immunity to fragmentation attacks. The suggested modern major upgrade is not a verified replacement for the B9's Node 0.12 runtime. The helper remains experimental and is distributed as source/manual tools; assess this unresolved dependency before enabling it.
+The optional helper's pinned ws 1.1.5 has a high-severity [memory-exhaustion advisory](https://github.com/advisories/GHSA-96hv-2xvq-fx4p). Payload limits and disabled compression do not establish immunity to fragmentation attacks. The suggested modern major upgrade is not a verified replacement for the B9's Node 0.12 runtime. A second high-severity [automatic-pong buffering advisory](https://github.com/advisories/GHSA-37g9-w4hg-h9qr) also applies. The helper remains experimental and is distributed as source/manual tools; assess this unresolved dependency before enabling it.
 
 Audit results change over time. Re-run both `npm audit` and `npm audit --prefix helper/vendor` after installing their dependencies. Neither a passing unit-test workflow nor a public release means a clean security audit.
 

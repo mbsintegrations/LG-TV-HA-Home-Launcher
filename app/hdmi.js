@@ -35,11 +35,11 @@
     var made,played;if(current)return;
     made=create(doc,src);current=made;
     // "error" does not bubble: listen on the <source> as well as on the <video>.
-    made.video.addEventListener('error',fail,false);made.source.addEventListener('error',fail,false);
+    function failed(){if(current===made)fail();}made.video.addEventListener('error',failed,false);made.source.addEventListener('error',failed,false);
     made.video.addEventListener('playing',function(){if(current===made)state('playing');},false);
     made.video.addEventListener('loadeddata',function(){if(current===made)state('playing');},false);
     frame.appendChild(made.video);state('starting');
-    try{played=made.video.play();if(played&&typeof played.then==='function')played.then(null,function(err){if(current===made&&err&&err.name==='NotSupportedError')fail();});}catch(e){}
+    try{played=made.video.play();if(played&&typeof played.then==='function')played.then(null,function(err){if(current===made&&(!err||err.name!=='AbortError'))fail();});}catch(e){if(current===made)fail();}
    },
    stop:function(){if(current){release();state('stopped');}},
    active:function(){return !!current;}

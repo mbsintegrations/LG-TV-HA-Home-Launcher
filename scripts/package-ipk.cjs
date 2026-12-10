@@ -24,7 +24,7 @@ async function packageIpk(inputs,out){
   let size=0;function total(dir){for(const e of fs.readdirSync(dir,{withFileTypes:true})){const p=path.join(dir,e.name);if(e.isDirectory())total(p);else size+=fs.statSync(p).size;}}total(data);
   fs.writeFileSync(path.join(ctrl,'control'),['Package: '+id,'Version: '+app.version,'Section: misc','Priority: optional','Architecture: all','Installed-Size: '+size,'Maintainer: N/A <nobody@example.com>','Description: This is a webOS application.','webOS-Package-Format-Version: 2','webOS-Packager-Version: x.y.x',''].join('\n'));
   const parts=[arMember('debian-binary',Buffer.from('2.0\n'))];
-  for(const [name,dir] of [['control.tar.gz',ctrl],['data.tar.gz',data]]){const file=path.join(temp,name);await tar.c({file,cwd:dir,gzip:true,portable:true,noMtime:true,noPax:true,filter:(name,entry)=>{entry.uid=0;entry.gid=0;return true;}},fs.readdirSync(dir).sort());parts.push(arMember(name,fs.readFileSync(file)));}
+  for(const [name,dir] of [['control.tar.gz',ctrl],['data.tar.gz',data]]){const file=path.join(temp,name);await tar.c({file,cwd:dir,gzip:true,portable:false,mtime:new Date(0),noPax:true,filter:(name,entry)=>{entry.uid=0;entry.gid=0;entry.uname='root';entry.gname='root';return true;}},fs.readdirSync(dir).sort());parts.push(arMember(name,fs.readFileSync(file)));}
   fs.mkdirSync(out,{recursive:true,mode:0o700});const dest=path.join(out,id+'_'+app.version+'_all.ipk');fs.writeFileSync(dest,Buffer.concat([Buffer.from('!<arch>\n'),...parts]),{mode:0o600});return dest;
  }finally{fs.rmSync(temp,{recursive:true,force:true});}
 }

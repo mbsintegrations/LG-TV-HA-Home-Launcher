@@ -226,3 +226,7 @@ Keep changes in a local fork with a clear diff. Do not disable capability compar
 5. If removing the launcher too, uninstall `com.mbs.communityhome` and revoke its HA token.
 
 If the TV is unresponsive, use its normal manufacturer restart/recovery procedure and then remove the helper before further trials. Do not power-cycle shared infrastructure or alter other apps. Record the model, firmware, steps, and sanitised logs before reporting an issue.
+
+## 0.7 optional features and migration
+
+See [community options](COMMUNITY-OPTIONS.md) for card substitutions, day/night palettes, older-TV memory retention, LG Home fallback and the alternative armed-standby blueprint. Existing profiles keep these options off.

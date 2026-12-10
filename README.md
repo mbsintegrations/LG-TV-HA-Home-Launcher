@@ -92,6 +92,8 @@ Configuration changes are made in the wizard and applied by rebuilding/reinstall
 
 The community app IDs are `com.mbs.communityhome` and `com.mbs.communityhomehelper`.
 
+See [optional cards, day/night palettes and older-TV options](docs/COMMUNITY-OPTIONS.md) for the upcoming 0.7 candidate.
+
 ## Next release
 
 **0.6 adds calendars, card selection/order and live setup previews**, alongside Home-button recovery and a guarded startup blueprint. See [calendar and card configuration](docs/CALENDAR-AND-CARDS.md). See the [release notes](docs/RELEASE-NOTES.md). Remaining performance, compatibility and dependency follow-ups are tracked in the next-release section in the [TODO / roadmap](TODO.md), with [per-feature TV testing](docs/TV-TESTING.md).
@@ -105,6 +107,7 @@ The community app IDs are `com.mbs.communityhome` and `com.mbs.communityhomehelp
 | **OLED65B9PLA** — Living Room, 2019 | webOS 4.x; reported SDK **4.10.0** | Tested on our TV: live HA, app launching, Live TV, HA Guide and Home-button return from YouTube |
 | **65NANO766QA** — Master Bedroom, 2022 | webOS 22 generation; reported SDK **7.6.0** | Tested on our TV: live HA, room controls, appliance card and Home-button return from YouTube |
 | **43UN73906LE** — 2020 | LG specifies webOS **5.0**; installed firmware/SDK not reported | User-reported: all features working, including the Home-button helper |
+| **43UH610V-ZB** — rooted, contributor-modified 0.6 | Firmware **05.70.50**, webOS **3.4.3 Lite**, SDK **3.4.0** | Base/live HA reported; helper removed after black-screen issue. [Scope and pending checks](docs/COMMUNITY-OPTIONS.md) |
 | **OLED65CX6LA** | Reported webOS/SDK **5.6.2**; firmware **04.64.00**; SoC **o20** | Community-confirmed: base app, live Home Assistant data and Home-button helper |
 | **OLED55B7V-Z** | Reported webOS/SDK **3.9.0**; firmware **06.10.65**; SoC **m16p** | Community-confirmed: base app, live Home Assistant data and Home-button helper |
 | **OLED65C65LA.DEKQLJP (UK)** | Reported webOS **11.2.0**; firmware **43.21.79**; SoC **o26** | [Community report #17](https://github.com/mbsintegrations/LG-TV-HA-Home-Launcher/issues/17), release **0.5**: base app/live HA over local HTTP, HDMI 4, Netflix and remote navigation work. Helper not installed; standby, network tools and backgrounds not tested. |

@@ -26,7 +26,7 @@ TV at runtime
 
 `profile.js` is shared between Node and TV, so use ES5 there. The wizard/build run on Node 22+ and a modern desktop browser. TV code uses flexbox, no framework, no CSS variables, no eight-digit hex colours and no remote assets. Themes compile to an ordinary CSS file so older webOS and a strict script policy can use them.
 
-Layouts are compiled by `scripts/layout.cjs` from the `app/layout-*.css` sources and combined with the selected palette by `scripts/theme.cjs`. Weather artwork lives in `app/weather.js`. Keep new TV code ES5-compatible and avoid unsupported CSS features. `layout` is optional for old profiles; `weatherSun` is an optional read-only subscription.
+Layouts are compiled by `scripts/layout.cjs` from the `app/layout-*.css` sources and combined with the selected palette by `scripts/theme.cjs`. Weather artwork lives in `app/weather.js`. Keep new TV code ES5-compatible and avoid unsupported CSS features. `layout` is optional for old profiles; `weatherSun` is an optional read-only subscription. `appearanceSchedule` is optional too: without it `theme-night.css` is an empty placeholder and the page behaves exactly as before (see [configuration](CONFIGURATION.md#day-and-night-palettes-optional)).
 
 ## Run and verify
 
@@ -55,3 +55,7 @@ The documented HA event API sends state_changed events; unselected entities are 
 Keep controls explicit and state-aware. Never add command retries after ambiguous timeouts, arbitrary HTML/JS configuration or silent TLS bypasses. Keep physical acceptance separate from mocks. Preserve the LG Home escape path. Include source, documentation, tests and exact compatibility evidence for helper modifications.
 
 Credits remain visible in the TV footer and wizard: [MBS Integrations](https://mbsintegrations.ie).
+
+## Scoped IPK packaging
+
+The 0.7 candidate uses scripts/package-ipk.cjs and tar 8, not the broad desktop CLI dependency tree. Node 22 or newer is required. The packager rejects symlinks, invalid IDs and unrelated service names; it does not install or extract packages. Test package metadata/bytes and perform physical installation acceptance after packaging changes. webOS Dev Manager and separately installed LG tools remain valid installation options.

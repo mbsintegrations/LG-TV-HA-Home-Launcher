@@ -63,3 +63,5 @@ test('A boot during pending startup gets a fresh session and deadline without cl
   h.report({active:true});assert.equal(h.request('status')[0].state.active,true);
  }
 });
+
+test('Native helper launch and its bounded retry stay hidden',()=>{const h=harness(null,true);h.request('resume');assert.equal(h.calls[0].payload.launchHidden,true);h.advance(11000);h.timers.shift()();assert.equal(h.calls.length,2);assert.equal(h.calls[1].payload.launchHidden,true);assert.equal(h.calls[1].payload.params.openHome,false);});

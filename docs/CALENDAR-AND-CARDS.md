@@ -69,3 +69,7 @@ How it behaves on the TV:
 
 In the configurator, sample data shows a placeholder picture. In the read-only Live HA preview the browser never receives the HA token: the setup server serves only the configured image entity through `GET /api/live-image`, requires the setup session, checks the response is an image of at most 8 MB, and the page reads nothing else from it.
 
+
+## 0.7 optional features and migration
+
+See [community options](COMMUNITY-OPTIONS.md) for card substitutions, day/night palettes, older-TV memory retention, LG Home fallback and the alternative armed-standby blueprint. Existing profiles keep these options off.

@@ -138,5 +138,7 @@
     "statusTitle": "Appliances & status",
     "energyTitle": "Energy flow",
     "energyStyle": "flow"
-  }
+  },
+  "keepAlive": false,
+  "lgHomeEntity": ""
 }
