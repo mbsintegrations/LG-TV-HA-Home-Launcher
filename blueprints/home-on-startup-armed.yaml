@@ -6,6 +6,10 @@ blueprint:
     Network outages can resemble standby; use only after checking your TV history.
     Disable your other launcher startup automation before enabling this one.
   domain: automation
+  author: MBS Integrations
+  source_url: https://github.com/mbsintegrations/LG-TV-HA-Home-Launcher/blob/main/blueprints/home-on-startup-armed.yaml
+  homeassistant:
+    min_version: "2024.10.0"
   input:
     tv:
       name: LG television
@@ -63,7 +67,10 @@ actions:
   - variables:
       was_armed: "{{ is_state(armed_entity, 'on') and trigger.id != 'restart' }}"
   - choose:
-      - conditions: "{{ is_state(tv_entity, 'on') }}"
+      - conditions:
+          - condition: state
+            entity_id: !input tv
+            state: "on"
         sequence:
           - action: input_boolean.turn_off
             target:
@@ -90,12 +97,14 @@ actions:
           - action: input_boolean.turn_off
             target:
               entity_id: !input armed
-      - condition: template
-        value_template: "{{ states(tv_entity) in ['off', 'unavailable'] }}"
+      - condition: state
+        entity_id: !input tv
+        state: ["off", "unavailable"]
       - delay:
           seconds: !input minimum_off_seconds
-      - condition: template
-        value_template: "{{ states(tv_entity) in ['off', 'unavailable'] }}"
+      - condition: state
+        entity_id: !input tv
+        state: ["off", "unavailable"]
       - action: input_boolean.turn_on
         target:
           entity_id: !input armed
