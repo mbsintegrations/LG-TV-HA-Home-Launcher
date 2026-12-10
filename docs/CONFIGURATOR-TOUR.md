@@ -6,7 +6,7 @@ Start with [installation](START-HERE.md), then follow these six steps.
 
 ## 1. Your space
 
-Name the room and weather label, choose locale/time zone and clock format, then select **Color Palette** and **Layout theme** independently. Custom opens five colour inputs. Weather display name does not change the forecast location. See [themes and colours](THEMES.md).
+Name the room and weather label, choose locale/time zone and clock format, then select **Color Palette** and **Layout theme** independently. Custom opens colour inputs for background, surface, accent, text and muted, plus an optional outline for card borders. Weather display name does not change the forecast location. See [themes and colours](THEMES.md).
 
 [![1. Your space in the local configurator](images/screenshots/configurator-your-space.jpg)](images/screenshots/configurator-your-space.jpg)
 
@@ -53,3 +53,9 @@ Your space now includes background upload immediately below Layout theme. The op
 ![Drag rows and tiles, or use Earlier and Later](images/screenshots/customizer-arrangement.jpg)
 
 Choose the new animated house view in **Home cards → Energy & power → Power layout**. Empty power mappings hide their devices. [Full customizer and energy guide](CUSTOMIZER.md)
+
+## 0.7 optional appearance and cards
+
+![Day/night palette configuration](images/screenshots/configurator-day-night-07.jpg)
+
+See [community options](COMMUNITY-OPTIONS.md) for custom outlines, still images, HDMI previews, palette scheduling and older-TV settings. All are optional; existing profiles keep their current behavior.

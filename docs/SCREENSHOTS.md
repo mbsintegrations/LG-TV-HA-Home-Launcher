@@ -104,7 +104,7 @@ The original layout, retained for existing profiles.
 
 ## Custom examples
 
-These are examples, not an additional fixed preset. The same custom colours are used in all five: background `#221c2c`, surface `#38304b`, accent `#f5bb7d`, text `#fff4e8`, muted `#c8bed6`.
+These are examples, not an additional fixed preset. The same custom colours are used in all five: background `#221c2c`, surface `#38304b`, accent `#f5bb7d`, text `#fff4e8`, muted `#c8bed6`. Outline is omitted, so card borders use muted.
 
 ### Dock · Custom
 
@@ -165,3 +165,9 @@ The optional embedded Speed Test and network setup use sample readings in these 
 ![Visible cards and order in the configurator](images/screenshots/configurator-calendar.png)
 
 See [calendar, cards and live preview](CALENDAR-AND-CARDS.md) for configuration.
+
+## 0.7 optional cards
+
+![Night palette with HDMI placeholder and sample still image](images/screenshots/community-cards-07.jpg)
+
+This desktop example combines both slot replacements. HDMI is a placeholder until installed on a supported TV; the picture is a fictional local illustration. See [configuration and limits](COMMUNITY-OPTIONS.md).

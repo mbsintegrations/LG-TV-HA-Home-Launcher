@@ -1,0 +1,112 @@
+blueprint:
+  name: LG Home Launcher on startup (armed standby)
+  description: >-
+    Optional alternative for TVs that report unavailable throughout standby.
+    Uses a dedicated Toggle helper to remember a sustained standby observation.
+    Network outages can resemble standby; use only after checking your TV history.
+    Disable your other launcher startup automation before enabling this one.
+  domain: automation
+  author: MBS Integrations
+  source_url: https://github.com/mbsintegrations/LG-TV-HA-Home-Launcher/blob/main/blueprints/home-on-startup-armed.yaml
+  homeassistant:
+    min_version: "2024.10.0"
+  input:
+    tv:
+      name: LG television
+      selector:
+        entity:
+          filter:
+            - domain: media_player
+              integration: webostv
+    armed:
+      name: Dedicated standby Toggle helper
+      description: Create a new Toggle helper used only by this automation. Do not select a household control.
+      selector:
+        entity:
+          domain: input_boolean
+    launcher_source:
+      name: Launcher source name
+      default: Home
+      selector:
+        text: {}
+    minimum_off_seconds:
+      name: Minimum sustained off/unavailable time
+      default: 60
+      selector:
+        number:
+          min: 30
+          max: 600
+          unit_of_measurement: seconds
+    settle_seconds:
+      name: On-state settling time
+      default: 3
+      selector:
+        number:
+          min: 1
+          max: 30
+          unit_of_measurement: seconds
+    excluded_app:
+      name: Do not interrupt this app ID
+      default: com.mbs.cameraoverlay
+      selector:
+        text: {}
+variables:
+  tv_entity: !input tv
+  armed_entity: !input armed
+  source_name: !input launcher_source
+  excluded_id: !input excluded_app
+triggers:
+  - trigger: state
+    entity_id: !input tv
+    to: null
+    id: state
+  - trigger: homeassistant
+    event: start
+    id: restart
+actions:
+  - variables:
+      was_armed: "{{ is_state(armed_entity, 'on') and trigger.id != 'restart' }}"
+  - choose:
+      - conditions:
+          - condition: state
+            entity_id: !input tv
+            state: "on"
+        sequence:
+          - action: input_boolean.turn_off
+            target:
+              entity_id: !input armed
+          - condition: template
+            value_template: "{{ was_armed }}"
+          - delay:
+              seconds: !input settle_seconds
+          - wait_template: "{{ source_name in (state_attr(tv_entity, 'source_list') or []) }}"
+            timeout: '00:00:30'
+            continue_on_timeout: false
+          - condition: template
+            value_template: >-
+              {{ is_state(tv_entity, 'on') and state_attr(tv_entity, 'source') != source_name
+                 and (not excluded_id or state_attr(tv_entity, 'app_id') != excluded_id) }}
+          - action: media_player.select_source
+            target:
+              entity_id: !input tv
+            data:
+              source: !input launcher_source
+    default:
+      - if: "{{ trigger.id == 'restart' or states(tv_entity) not in ['off', 'unavailable'] }}"
+        then:
+          - action: input_boolean.turn_off
+            target:
+              entity_id: !input armed
+      - condition: state
+        entity_id: !input tv
+        state: ["off", "unavailable"]
+      - delay:
+          seconds: !input minimum_off_seconds
+      - condition: state
+        entity_id: !input tv
+        state: ["off", "unavailable"]
+      - action: input_boolean.turn_on
+        target:
+          entity_id: !input armed
+mode: restart
+max_exceeded: silent

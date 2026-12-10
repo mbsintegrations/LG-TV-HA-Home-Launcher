@@ -26,3 +26,12 @@ jobs:
           /tmp/home-filter-tests
       - run: npm run build -- config.example.json --demo
       # No deployment, publishing, HA credentials or TV connection in CI.
+  blueprints:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install homeassistant==2024.10.4 josepy==1.14.0
+      - run: python scripts/test-blueprints.py
