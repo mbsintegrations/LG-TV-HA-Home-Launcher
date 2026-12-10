@@ -42,7 +42,7 @@ The native helper controls input handling. Preserve capability checks, exclusive
 
 ## Reporting
 
-### Dependency audit snapshot: 10 December 2026 (0.7 candidate)
+### Dependency audit snapshot: 10 December 2026 (0.7)
 
 The main build tree reports zero npm audit findings. The broad official CLI dependency (used here only for packaging) was replaced with a scoped local IPK builder using tar 8.0.2. It builds unsigned app/service archives only; it has no TV installation, discovery or server commands. Dependency removal addresses the affected terser, tar, glob, qs, proxy-addr, brace-expansion and js-yaml paths rather than overriding incompatible transitive majors. Archive tests verify original file bytes, metadata, service ownership and deterministic output. The new package installed successfully on OLED65B9PLA on 10 December 2026; the owner accepted the unchanged layout, HA connection, Home-button returns and standby startup. GitHub alert closure must be verified after the change reaches main; no alerts are dismissed manually.
 

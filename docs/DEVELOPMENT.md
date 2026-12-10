@@ -58,4 +58,6 @@ Credits remain visible in the TV footer and wizard: [MBS Integrations](https://m
 
 ## Scoped IPK packaging
 
-The 0.7 candidate uses scripts/package-ipk.cjs and tar 8, not the broad desktop CLI dependency tree. Node 22 or newer is required. The packager rejects symlinks, invalid IDs and unrelated service names; it does not install or extract packages. Test package metadata/bytes and perform physical installation acceptance after packaging changes. webOS Dev Manager and separately installed LG tools remain valid installation options.
+The 0.7 uses scripts/package-ipk.cjs and tar 8, not the broad desktop CLI dependency tree. Node 22 or newer is required. The packager rejects symlinks, invalid IDs and unrelated service names; it does not install or extract packages. Test package metadata/bytes and perform physical installation acceptance after packaging changes. webOS Dev Manager and separately installed LG tools remain valid installation options.
+
+CI also validates both startup blueprints with Home Assistant 2024.10.4 in a disposable process using fictional entities and captured service calls. The old HA test dependency uses josepy 1.14.0 for compatibility; it is not shipped with the launcher. No production HA credentials or TV connections are used.

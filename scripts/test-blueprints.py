@@ -6,11 +6,11 @@ from homeassistant.core import HomeAssistant, Context
 from homeassistant.components.automation.config import AUTOMATION_BLUEPRINT_SCHEMA, PLATFORM_SCHEMA
 from homeassistant.components.blueprint.models import Blueprint, BlueprintInputs
 from homeassistant.helpers.script import Script
-from homeassistant.helpers import selector
+
 from homeassistant.util import yaml
 
 async def main():
-    selector.async_setup_selectors()
+
     with TemporaryDirectory() as config_dir:
         hass = HomeAssistant(config_dir)
         tv, armed = 'media_player.fixture_tv', 'input_boolean.fixture_armed'
