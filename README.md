@@ -94,9 +94,9 @@ The community app IDs are `com.mbs.communityhome` and `com.mbs.communityhomehelp
 
 See [optional cards, day/night palettes and older-TV options](docs/COMMUNITY-OPTIONS.md) for 0.7 configuration and compatibility details.
 
-## Next release
+## Latest release
 
-**0.7 adds day/night palettes, custom outlines, optional still-image and HDMI cards, older-TV options and safer build dependencies.** Calendar, card ordering and live setup previews remain available. See [calendar and card configuration](docs/CALENDAR-AND-CARDS.md). See the [release notes](docs/RELEASE-NOTES.md). Remaining performance, compatibility and dependency follow-ups are tracked in the next-release section in the [TODO / roadmap](TODO.md), with [per-feature TV testing](docs/TV-TESTING.md).
+**0.7 adds day/night palettes, custom outlines, optional still-image and HDMI cards, older-TV options and safer build dependencies.** Calendar, card ordering and live setup previews remain available. See [calendar and card configuration](docs/CALENDAR-AND-CARDS.md). See the [release notes](docs/RELEASE-NOTES.md). Remaining performance, compatibility and dependency follow-ups are tracked in the follow-up section in the [TODO / roadmap](TODO.md), with [per-feature TV testing](docs/TV-TESTING.md).
 
 ## Compatibility and evidence
 
