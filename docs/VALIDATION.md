@@ -4,6 +4,8 @@
 
 Combined automated tests cover new schema defaults, slot substitutions, source-bound sun cache, HDMI resource ownership, optional memory retention, selected-TV HOME calls and IPK contents. On 10 December 2026, the 0.7 was installed on the Living Room OLED65B9PLA using the new IPK packager, preserving Panorama/Slate and the existing apps and controls. The owner confirmed Home connected, the unchanged layout, YouTube → short Home, two-second Home hold → short Home, and standby → power on. The helper also reported active. The alternative armed-standby automation and optional stock HDMI layouts were not part of this test and still require separate acceptance. See [community options](COMMUNITY-OPTIONS.md) for the 43UH610V-ZB contributor report and limits.
 
+The CI blueprint fixture uses Home Assistant 2024.10.4 with fictional entities and captured services. It checks both schemas and armed-standby actions: sustained standby, rapid unavailable/off/on, unarmed on reports, already Home, one-shot wake, stale authorization after HA restart and the excluded overlay. This is isolated runtime coverage, not a physical test of the alternative automation.
+
 ## 0.6 coverage
 
 - OLED65B9PLA: owner accepted the Home-key correction on 1 November (LG Home escape → short Home, extended YouTube return). The separate 2 November startup-automation guard has template checks but sustained playback acceptance is pending.

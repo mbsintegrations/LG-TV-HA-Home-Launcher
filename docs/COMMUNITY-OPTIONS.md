@@ -1,6 +1,6 @@
 # Optional cards, palettes and older-TV settings
 
-These options are being integrated for 0.7. They are off by default and do not require changing an existing layout.
+These options are available in 0.7. They are off by default and do not require changing an existing layout.
 
 ## Card slots
 
