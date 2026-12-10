@@ -25,7 +25,7 @@ async def main():
         expanded = {}
         for file in Path('blueprints').glob('*.yaml'):
             blueprint = Blueprint(yaml.load_yaml_dict(file), expected_domain='automation', schema=AUTOMATION_BLUEPRINT_SCHEMA)
-            supplied = {'tv': tv, 'armed': armed}
+            supplied = {'tv': tv, 'armed': armed, 'settle_seconds': 0.01, 'minimum_off_seconds': 0.02}
             # Original blueprint may use different required input names.
             for name in blueprint.inputs:
                 if 'default' not in (blueprint.inputs[name] or {}) and name not in supplied:
@@ -40,6 +40,18 @@ async def main():
         script = Script(hass, config['actions'], 'inert startup fixture', 'automation', script_mode='restart')
         def state(value, source='YouTube', app='youtube'):
             hass.states.async_set(tv, value, {'source': source, 'source_list': ['Home', 'YouTube'], 'app_id': app})
+        # Sustained standby arms; a very short unavailable/off transition retains that authorization.
+        hass.states.async_set(armed, 'off'); state('unavailable')
+        await script.async_run(variables, Context())
+        assert hass.states.is_state(armed, 'on')
+        state('off')
+        pending = asyncio.create_task(script.async_run(variables, Context()))
+        await asyncio.sleep(0.001)
+        state('on')
+        await script.async_run(variables, Context())
+        await pending
+        assert len(selections) == 1 and hass.states.is_state(armed, 'off')
+        selections.clear()
         # Unarmed on reports must never interrupt viewing.
         hass.states.async_set(armed, 'off'); state('on')
         await script.async_run(variables, Context())

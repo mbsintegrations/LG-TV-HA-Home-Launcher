@@ -165,3 +165,9 @@ The optional embedded Speed Test and network setup use sample readings in these 
 ![Visible cards and order in the configurator](images/screenshots/configurator-calendar.png)
 
 See [calendar, cards and live preview](CALENDAR-AND-CARDS.md) for configuration.
+
+## 0.7 optional cards
+
+![Night palette with HDMI placeholder and sample still image](images/screenshots/community-cards-07.jpg)
+
+This desktop example combines both slot replacements. HDMI is a placeholder until installed on a supported TV; the picture is a fictional local illustration. See [configuration and limits](COMMUNITY-OPTIONS.md).

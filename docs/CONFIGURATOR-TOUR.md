@@ -53,3 +53,9 @@ Your space now includes background upload immediately below Layout theme. The op
 ![Drag rows and tiles, or use Earlier and Later](images/screenshots/customizer-arrangement.jpg)
 
 Choose the new animated house view in **Home cards → Energy & power → Power layout**. Empty power mappings hide their devices. [Full customizer and energy guide](CUSTOMIZER.md)
+
+## 0.7 optional appearance and cards
+
+![Day/night palette configuration](images/screenshots/configurator-day-night-07.jpg)
+
+See [community options](COMMUNITY-OPTIONS.md) for custom outlines, still images, HDMI previews, palette scheduling and older-TV settings. All are optional; existing profiles keep their current behavior.

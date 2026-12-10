@@ -10,7 +10,7 @@
 
 > **Ad-free home screen:** our launcher displays no ads or the promotions you would normally see on LG Home. It does not change LG's underlying privacy or data-collection settings. Read **[LG privacy concerns, what this launcher does, and securing your media/IoT network](docs/PRIVACY-AND-NETWORK.md)**.
 
-**Public release 0.6.** See [compatibility and validation](docs/VALIDATION.md).
+**Public release 0.7.** See [compatibility and validation](docs/VALIDATION.md).
 
 A configurable home screen for LG TVs: streaming apps, HDMI sources, weather, room temperatures, lights, energy flow, upcoming calendar events and configurable appliance/device status. Designed for the remote, with a compact 1920×1080 layout that scales to the screen.
 
@@ -92,11 +92,11 @@ Configuration changes are made in the wizard and applied by rebuilding/reinstall
 
 The community app IDs are `com.mbs.communityhome` and `com.mbs.communityhomehelper`.
 
-See [optional cards, day/night palettes and older-TV options](docs/COMMUNITY-OPTIONS.md) for the upcoming 0.7 candidate.
+See [optional cards, day/night palettes and older-TV options](docs/COMMUNITY-OPTIONS.md) for 0.7 configuration and compatibility details.
 
 ## Next release
 
-**0.6 adds calendars, card selection/order and live setup previews**, alongside Home-button recovery and a guarded startup blueprint. See [calendar and card configuration](docs/CALENDAR-AND-CARDS.md). See the [release notes](docs/RELEASE-NOTES.md). Remaining performance, compatibility and dependency follow-ups are tracked in the next-release section in the [TODO / roadmap](TODO.md), with [per-feature TV testing](docs/TV-TESTING.md).
+**0.7 adds day/night palettes, custom outlines, optional still-image and HDMI cards, older-TV options and safer build dependencies.** Calendar, card ordering and live setup previews remain available. See [calendar and card configuration](docs/CALENDAR-AND-CARDS.md). See the [release notes](docs/RELEASE-NOTES.md). Remaining performance, compatibility and dependency follow-ups are tracked in the next-release section in the [TODO / roadmap](TODO.md), with [per-feature TV testing](docs/TV-TESTING.md).
 
 ## Compatibility and evidence
 

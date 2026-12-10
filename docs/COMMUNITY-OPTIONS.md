@@ -54,3 +54,15 @@ The original [startup blueprint](../blueprints/home-on-startup.yaml) remains unc
 4. Check TV history and test standby, short off/on glitches, HA restart and sustained playback.
 
 After at least 60 seconds off/unavailable (configurable), the helper arms. A subsequent on state consumes it once, waits for settling and up to 30 seconds for the Home source, then selects Home if still appropriate. Attribute-only updates do not restart it. An unavailable → off → on transition retains an already armed flag. HA restart clears old authorization and requires a fresh sustained standby observation. Unknown states clear it. A long network outage can still resemble standby: this alternative is opt-in, not a way to distinguish physical power with certainty. It never powers on the TV or retries selection.
+
+## Example with both optional cards
+
+![Night palette with HDMI placeholder and a sample still-image card](images/screenshots/community-cards-07.jpg)
+
+Desktop sample data: HDMI is a placeholder here, and the still image is a local illustration. Real HDMI rendering requires a compatible TV; the image card reads the selected HA entity.
+
+## Day/night setup
+
+![Configurator day/night settings and night preview](images/screenshots/configurator-day-night-07.jpg)
+
+The main palette remains your daytime choice. Choose an optional night palette, Sun entity and fallback hours in Your space.

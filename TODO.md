@@ -2,13 +2,15 @@
 
 The next update focuses on stability, usability and broader TV testing. These are planned tasks, not completed validation or a commitment to a release date. The latest published features are listed in the [changelog](CHANGELOG.md).
 
-## Next release — 0.7 candidate
+## Completed in 0.7
 
 - [x] Integrate #22/#24/#25/#26 with combined local tests; address preview routes, permissions and lifecycle conflicts.
 - [x] Bind stored sun plans to HA source and sun entity; keep clock-driven switching.
 - [x] Remove vulnerable desktop CLI dependency tree; scoped IPK packaging and audit verification.
 - [x] Prepare opt-in #23 compatibility changes and alternative standby blueprint.
 - [x] Exact-head Windows/macOS/Linux CI, rendered configurator review, and OLED65B9PLA new-IPK installation with owner-accepted helper/Home/standby checks (10 December 2026).
+## Follow-up validation
+
 - [ ] Contributor confirmation of the older-TV fixes; no stock/helper claim based on the modified 0.6 report.
 
 - [ ] Physical TV acceptance of calendar and live preview-derived layouts; multiple calendars, timezone/DST and stale/disconnected states.

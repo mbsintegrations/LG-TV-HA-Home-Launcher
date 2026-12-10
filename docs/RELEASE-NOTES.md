@@ -1,19 +1,19 @@
-# LG TV – HA Home Launcher 0.7 candidate
+# LG TV – HA Home Launcher 0.7
 
-## 0.7 candidate — not yet released
+## 0.7 — 10 December 2026
 
 - Optional custom outline colour, still image card (Energy slot), HDMI preview card (Temperatures slot), and day/night palettes. Existing layouts and defaults are retained.
 - Day/night schedules re-evaluate on clock ticks; stored sun plans are bound to the HA address and sun entity. Both generated theme sheets include custom outlines.
 - Optional older-TV memory retention and LG Home fallback through a selected HA TV entity; hidden helper launch avoids requesting a foreground native window.
 - Alternative armed-standby blueprint for models that report unavailable during standby. Existing automations are not modified automatically.
 - Replace the broad desktop CLI dependency with a scoped IPK packager. Main npm audit: zero findings on 10 December 2026. The separately pinned legacy helper WebSocket dependency still has unresolved high-severity advisories.
-- Combined integration fixes cover preview asset routes, helper-build CSP, stale image responses and stale HDMI decoder errors. Physical acceptance of the new package builder and model-specific changes is pending.
+- Combined integration fixes cover preview asset routes, helper-build CSP, stale image responses and stale HDMI decoder errors. The new package installed on OLED65B9PLA; the owner accepted live HA, the unchanged layout, Home-button returns and standby startup. Older-model and optional HDMI behavior remain model-specific.
 
 ## Updating and testing
 
-Build a fresh private package from your saved profile; credentials remain separate. New features default off. Do not replace a working installation until the candidate is approved for its TV. Retain the previous private package for rollback. The optional helper and startup automation are separate installations.
+Build a fresh private package from your saved profile; credentials remain separate. New features default off. Retain the previous private package for rollback. The optional helper and startup automation are separate installations.
 
-See [community options](COMMUNITY-OPTIONS.md), [validation](VALIDATION.md) and [security](SECURITY.md). No 0.7 public release or physical acceptance is claimed here.
+See [community options](COMMUNITY-OPTIONS.md), [validation](VALIDATION.md) and [security](SECURITY.md). See the validation page for tested features and model-specific limits.
 
 ---
 
